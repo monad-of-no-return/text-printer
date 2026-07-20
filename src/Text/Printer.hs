@@ -452,8 +452,6 @@ instance Semigroup p ⇒ Semigroup (LinePrinter p) where
 instance Monoid p ⇒ Monoid (LinePrinter p) where
   mempty = LinePrinter $ const mempty
   {-# INLINE mempty #-}
-  mappend x y = LinePrinter $ \l → mappend (linePrinter x l) (linePrinter y l)
-  {-# INLINE mappend #-}
   mconcat xs = LinePrinter $ \l → mconcat (map (\x → linePrinter x l) xs)
   {-# INLINE mconcat #-}
 
