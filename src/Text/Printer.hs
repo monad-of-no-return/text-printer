@@ -289,8 +289,10 @@ instance Semigroup PrettyPrinter where
 instance Monoid PrettyPrinter where
   mempty = PP.empty
   {-# INLINE mempty #-}
+#if !MIN_VERSION_base(4,11,0)
   mappend = (S.<>)
   {-# INLINE mappend #-}
+#endif
 #endif
 
 instance Printer PrettyPrinter where
